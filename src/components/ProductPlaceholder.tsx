@@ -16,7 +16,7 @@ interface ProductPlaceholderProps {
 }
 
 function CategoryGlyph({ categorySlug }: { categorySlug: string }) {
-  const cls = "w-7 h-7 text-ink-muted/70 stroke-[1.6]";
+  const cls = "w-6 h-6 text-ink-muted stroke-[1.6]";
   switch (categorySlug) {
     case "hamburgueres":
       return <Beef className={cls} aria-hidden="true" />;
@@ -43,14 +43,14 @@ export function ProductPlaceholder({
 }: ProductPlaceholderProps) {
   return (
     <div
-      className={`flex flex-col items-center justify-center rounded-xl bg-surface-muted border border-border-subtle/80 select-none ${
+      className={`flex flex-col items-center justify-center rounded-xl bg-surface-subtle border border-border-default select-none ${
         compact ? "w-16 h-16" : "w-24 h-24 sm:w-28 sm:h-28"
       }`}
       aria-label="Foto oficial indisponível"
     >
       <CategoryGlyph categorySlug={categorySlug} />
       {!compact && (
-        <span className="mt-1 text-[10px] font-medium tracking-wide text-ink-muted">
+        <span className="mt-1.5 text-xs font-medium text-ink-muted leading-none">
           Sem foto
         </span>
       )}

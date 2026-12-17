@@ -1,26 +1,30 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-brand-obsidian: #120d0c;
-  --color-brand-charcoal: #1e1614;
+  --color-brand-obsidian: #0d0c0c;
+  --color-brand-charcoal: #181615;
   --color-brand-crimson: #d10e0a;
-  --color-brand-crimson-dark: #a30f0e;
+  --color-brand-crimson-dark: #a80b08;
   --color-brand-crimson-soft: #fef2f2;
   --color-brand-gold: #f5b811;
   --color-brand-gold-bright: #fac914;
-  --color-brand-amber-text: #8c5a00;
+  --color-brand-amber-text: #854d0e;
 
-  --color-surface-canvas: #faf8f5;
+  --color-surface-ground: #f6f6f7;
   --color-surface-card: #ffffff;
-  --color-surface-muted: #f3efea;
-  --color-border-subtle: #e8e1d9;
+  --color-surface-subtle: #f2f3f5;
+  --color-surface-lane: #eceef1;
 
-  --color-ink-primary: #181210;
-  --color-ink-secondary: #5e524b;
-  --color-ink-muted: #8a7c73;
+  --color-border-subtle: #eaecef;
+  --color-border-default: #e2e5e9;
+  --color-border-strong: #cbd1d8;
 
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-oswald), ui-sans-serif, system-ui, sans-serif;
+  --color-ink-primary: #111113;
+  --color-ink-secondary: #4a4d55;
+  --color-ink-muted: #5d626e;
+
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
@@ -28,21 +32,130 @@ html {
 }
 
 body {
-  background-color: var(--color-surface-canvas);
+  background-color: var(--color-surface-ground);
   color: var(--color-ink-primary);
   font-family: var(--font-sans);
+  caret-color: var(--color-brand-crimson);
   -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--color-brand-crimson-soft);
+  color: var(--color-brand-crimson-dark);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-crimson);
+  outline-offset: 2px;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Esconde barras de rolagem mantendo o scroll tátil horizontal em categorias */
+/* Barra de rolagem discreta alinhada à paleta */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd1d8 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #cbd1d8;
+  border-radius: 9999px;
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Transições exponenciais para sobreposições e feedback de ação */
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes bar-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sheet-in {
+  animation: sheet-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-drawer-in {
+  animation: drawer-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-bar-in {
+  animation: bar-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-sheet-in,
+  .animate-drawer-in,
+  .animate-bar-in {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

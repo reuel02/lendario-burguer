@@ -45,19 +45,19 @@ export function StaffLoginForm() {
 
   return (
     <div className="min-h-screen bg-brand-obsidian flex flex-col items-center justify-center p-4">
-      <div className="w-full max-w-md bg-surface-card rounded-3xl border border-border-subtle shadow-2xl overflow-hidden">
-        <div className="bg-brand-charcoal px-6 py-6 text-center border-b-2 border-brand-crimson">
+      <div className="w-full max-w-md bg-surface-card rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.45)] overflow-hidden">
+        <div className="bg-brand-charcoal px-6 py-6 text-center border-b border-brand-crimson">
           <Image
             src="/images/logo-lendario.png"
             alt="Lendário Burger"
             width={64}
             height={64}
-            className="w-16 h-16 rounded-full object-cover border-2 border-brand-gold/70 bg-black mx-auto"
+            className="w-16 h-16 rounded-full object-cover border border-brand-gold/70 bg-black mx-auto"
           />
-          <h1 className="font-display text-2xl font-bold uppercase tracking-wide text-brand-gold mt-3">
+          <h1 className="font-display text-2xl font-bold tracking-[-0.02em] text-brand-gold mt-3.5">
             Acesso da Equipe
           </h1>
-          <p className="text-xs text-white/75 mt-1">
+          <p className="text-xs text-stone-300 mt-1">
             Painel Kanban em tempo real • Lendário Burger
           </p>
         </div>
@@ -66,7 +66,7 @@ export function StaffLoginForm() {
           <div>
             <label
               htmlFor="staff-email"
-              className="block text-sm font-semibold text-ink-primary mb-1"
+              className="block text-sm font-semibold text-ink-primary mb-1.5"
             >
               E-mail
             </label>
@@ -79,14 +79,14 @@ export function StaffLoginForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="equipe@lendarioburger.local"
-              className="w-full rounded-xl border border-border-subtle bg-surface-canvas px-3.5 py-3 text-sm text-ink-primary focus:outline-none focus:border-brand-crimson"
+              className="w-full h-12 rounded-xl border border-border-default bg-surface-subtle px-3.5 text-base text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-brand-crimson focus:bg-surface-card transition-colors"
             />
           </div>
 
           <div>
             <label
               htmlFor="staff-password"
-              className="block text-sm font-semibold text-ink-primary mb-1"
+              className="block text-sm font-semibold text-ink-primary mb-1.5"
             >
               Senha
             </label>
@@ -99,7 +99,7 @@ export function StaffLoginForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full rounded-xl border border-border-subtle bg-surface-canvas px-3.5 py-3 text-sm text-ink-primary focus:outline-none focus:border-brand-crimson"
+              className="w-full h-12 rounded-xl border border-border-default bg-surface-subtle px-3.5 text-base text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-brand-crimson focus:bg-surface-card transition-colors"
             />
           </div>
 
@@ -117,7 +117,7 @@ export function StaffLoginForm() {
             type="submit"
             disabled={isSubmitting}
             data-testid="staff-login-submit"
-            className="w-full py-3.5 px-4 rounded-xl bg-brand-crimson hover:bg-brand-crimson-dark disabled:opacity-60 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            className="w-full h-12 px-4 rounded-xl bg-brand-crimson hover:bg-brand-crimson-dark disabled:opacity-60 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-colors cursor-pointer"
           >
             {isSubmitting ? (
               <>

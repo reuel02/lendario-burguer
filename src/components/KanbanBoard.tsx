@@ -34,29 +34,29 @@ interface KanbanBoardProps {
 const COLUMNS: readonly {
   status: OrderStatus;
   title: string;
-  accentClass: string;
+  dotClass: string;
   badgeClass: string;
   icon: typeof Sparkles;
 }[] = [
   {
     status: "NEW",
     title: ORDER_STATUS_LABELS.NEW,
-    accentClass: "border-t-brand-crimson",
+    dotClass: "bg-brand-crimson",
     badgeClass: "bg-brand-crimson text-white",
     icon: Sparkles,
   },
   {
     status: "PREPARING",
     title: ORDER_STATUS_LABELS.PREPARING,
-    accentClass: "border-t-brand-gold",
+    dotClass: "bg-brand-gold",
     badgeClass: "bg-brand-gold text-brand-obsidian",
     icon: Flame,
   },
   {
     status: "FINISHED",
     title: ORDER_STATUS_LABELS.FINISHED,
-    accentClass: "border-t-emerald-600",
-    badgeClass: "bg-emerald-600 text-white",
+    dotClass: "bg-emerald-600",
+    badgeClass: "bg-emerald-700 text-white",
     icon: CheckCircle2,
   },
 ];
@@ -128,45 +128,45 @@ export function KanbanBoard({
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-surface-canvas">
-      {/* Topbar da equipe */}
-      <header className="bg-brand-obsidian text-white border-b-2 border-brand-crimson">
-        <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div className="min-h-screen flex flex-col bg-surface-ground">
+      {/* Topbar da equipe (Modo Operate) */}
+      <header className="bg-brand-obsidian text-white border-b border-brand-crimson">
+        <div className="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <Image
               src="/images/logo-lendario.png"
               alt="Lendário Burger"
               width={40}
               height={40}
-              className="w-10 h-10 rounded-full object-cover border border-brand-gold/60 bg-black"
+              className="w-10 h-10 rounded-full object-cover border border-brand-gold/60 bg-black shrink-0"
             />
             <div>
-              <div className="flex items-center gap-2">
-                <h1 className="font-display text-lg sm:text-xl font-bold uppercase tracking-wide text-brand-gold leading-none">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h1 className="font-display text-xl font-bold tracking-[-0.02em] text-brand-gold leading-none">
                   Kanban de Pedidos
                 </h1>
                 <span
                   data-testid="realtime-connection-badge"
-                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold leading-none ${
                     connectionState === "connected"
-                      ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400/30"
-                      : "bg-amber-500/20 text-amber-200 border border-amber-400/40"
+                      ? "bg-emerald-950 text-emerald-300 border border-emerald-700"
+                      : "bg-amber-950 text-amber-200 border border-amber-700"
                   }`}
                 >
                   {connectionState === "connected" ? (
                     <>
-                      <Wifi className="w-3 h-3" aria-hidden="true" />
+                      <Wifi className="w-3.5 h-3.5" aria-hidden="true" />
                       Ao vivo
                     </>
                   ) : (
                     <>
-                      <WifiOff className="w-3 h-3" aria-hidden="true" />
+                      <WifiOff className="w-3.5 h-3.5" aria-hidden="true" />
                       Desconectado
                     </>
                   )}
                 </span>
               </div>
-              <p className="text-xs text-white/70 mt-0.5">
+              <p className="text-xs text-stone-300 mt-1">
                 {staff.fullName} •{" "}
                 {lastSyncedAt ? (
                   <>
@@ -196,10 +196,10 @@ export function KanbanBoard({
                   key={tab.id}
                   type="button"
                   onClick={() => setTypeFilter(tab.id)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`h-8 px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                     typeFilter === tab.id
                       ? "bg-brand-crimson text-white"
-                      : "text-white/75 hover:text-white"
+                      : "text-stone-300 hover:text-white"
                   }`}
                 >
                   {tab.label}
@@ -212,7 +212,7 @@ export function KanbanBoard({
               onClick={handleManualSync}
               disabled={isRefreshing}
               aria-label="Sincronizar pedidos"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-brand-charcoal hover:bg-white/10 border border-white/15 px-3 py-2 text-xs font-semibold text-white cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-brand-charcoal hover:bg-white/10 border border-white/15 h-10 px-3.5 text-xs font-semibold text-white transition-colors cursor-pointer"
             >
               <RefreshCw
                 className={`w-3.5 h-3.5 ${isRefreshing ? "animate-spin" : ""}`}
@@ -223,7 +223,7 @@ export function KanbanBoard({
 
             <Link
               href="/"
-              className="rounded-xl border border-white/15 px-3 py-2 text-xs font-semibold text-white/80 hover:text-white hover:bg-white/10"
+              className="inline-flex items-center rounded-xl border border-white/15 h-10 px-3.5 text-xs font-semibold text-stone-200 hover:text-white hover:bg-white/10 transition-colors"
             >
               Cardápio
             </Link>
@@ -231,7 +231,7 @@ export function KanbanBoard({
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 px-3 py-2 text-xs font-semibold text-white/85 hover:bg-brand-crimson hover:border-brand-crimson transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 h-10 px-3.5 text-xs font-semibold text-stone-200 hover:bg-brand-crimson hover:border-brand-crimson hover:text-white transition-colors cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
               Sair
@@ -249,7 +249,10 @@ export function KanbanBoard({
         >
           <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-medium">
             <div className="flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0" aria-hidden="true" />
+              <AlertTriangle
+                className="w-4 h-4 text-amber-800 shrink-0"
+                aria-hidden="true"
+              />
               <span>
                 Conexão em tempo real perdida — os dados exibidos podem estar
                 desatualizados. Sincronizando automaticamente ao reconectar.
@@ -258,7 +261,7 @@ export function KanbanBoard({
             <button
               type="button"
               onClick={handleManualSync}
-              className="px-3 py-1 rounded-lg bg-amber-800 text-white text-xs font-bold cursor-pointer"
+              className="h-8 px-3 rounded-lg bg-amber-900 text-white text-xs font-bold cursor-pointer"
             >
               Tentar sincronizar agora
             </button>
@@ -284,9 +287,9 @@ export function KanbanBoard({
         </div>
       )}
 
-      {/* Abas de coluna apenas em telas muito pequenas (< md) */}
+      {/* Abas de coluna apenas em telas estreitas (< md) */}
       <div className="md:hidden px-4 pt-3">
-        <div className="grid grid-cols-3 gap-1.5 bg-surface-muted p-1 rounded-xl border border-border-subtle">
+        <div className="grid grid-cols-3 gap-1.5 bg-surface-lane p-1 rounded-xl border border-border-default">
           {COLUMNS.map((col) => {
             const count = ordersByStatus[col.status].length;
             const active = mobileColumn === col.status;
@@ -295,22 +298,22 @@ export function KanbanBoard({
                 key={col.status}
                 type="button"
                 onClick={() => setMobileColumn(col.status)}
-                className={`py-2 px-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${
+                className={`min-h-[40px] px-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                   active
-                    ? "bg-surface-card text-ink-primary shadow-xs"
+                    ? "bg-surface-card text-ink-primary"
                     : "text-ink-secondary"
                 }`}
               >
                 <span className="truncate">{col.title}</span>
-                <span className="tabular-nums opacity-80">({count})</span>
+                <span className="tabular-nums">({count})</span>
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* Exatamente 3 colunas do Kanban: Novo pedido > Em preparação > Finalizado */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-4 sm:py-5">
+      {/* Exatamente 3 colunas limpas: Novo pedido > Em preparação > Finalizado (sem border-t-4) */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-5">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
           {COLUMNS.map((col) => {
             const Icon = col.icon;
@@ -323,19 +326,23 @@ export function KanbanBoard({
                 data-testid={`kanban-column-${col.status}`}
                 className={`${
                   hiddenOnMobile ? "hidden md:flex" : "flex"
-                } flex-col rounded-2xl bg-surface-muted/70 border border-border-subtle border-t-4 ${col.accentClass} min-h-[460px] max-h-[calc(100dvh-160px)] overflow-hidden`}
+                } flex-col rounded-2xl bg-surface-lane border border-border-default min-h-[480px] max-h-[calc(100dvh-156px)] overflow-hidden`}
               >
-                <div className="px-4 py-3 bg-surface-card border-b border-border-subtle flex items-center justify-between gap-2 shrink-0">
-                  <div className="flex items-center gap-2">
-                    <Icon className="w-4 h-4 text-ink-primary" aria-hidden="true" />
-                    <h2 className="font-display text-base sm:text-lg font-bold uppercase tracking-wide text-ink-primary">
+                <div className="px-4 py-3.5 bg-surface-card border-b border-border-default flex items-center justify-between gap-2 shrink-0">
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      className={`w-2.5 h-2.5 rounded-full shrink-0 ${col.dotClass}`}
+                      aria-hidden="true"
+                    />
+                    <Icon className="w-4 h-4 text-ink-secondary" aria-hidden="true" />
+                    <h2 className="font-display text-lg font-bold tracking-[-0.015em] text-ink-primary">
                       {col.title}
                     </h2>
                   </div>
 
                   <span
                     data-testid={`column-count-${col.status}`}
-                    className={`min-w-7 h-7 px-2 rounded-full text-xs font-extrabold flex items-center justify-center tabular-nums ${col.badgeClass}`}
+                    className={`min-w-7 h-7 px-2.5 rounded-full text-xs font-extrabold flex items-center justify-center tabular-nums ${col.badgeClass}`}
                   >
                     {columnOrders.length}
                   </span>
@@ -343,7 +350,7 @@ export function KanbanBoard({
 
                 <div className="flex-1 overflow-y-auto p-3 space-y-3">
                   {columnOrders.length === 0 ? (
-                    <div className="rounded-xl border border-dashed border-border-subtle p-6 text-center text-xs text-ink-muted">
+                    <div className="rounded-xl border border-dashed border-border-strong p-6 text-center text-xs text-ink-muted">
                       Nenhum pedido nesta coluna.
                     </div>
                   ) : (

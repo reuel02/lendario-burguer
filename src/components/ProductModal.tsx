@@ -148,16 +148,16 @@ export function ProductModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full sm:max-w-lg bg-surface-card rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[92dvh] flex flex-col overflow-hidden border border-border-subtle">
+      <div className="w-full sm:max-w-lg bg-surface-card rounded-t-2xl sm:rounded-2xl shadow-[0_24px_60px_rgba(13,12,12,0.28)] max-h-[92dvh] flex flex-col overflow-hidden animate-sheet-in">
         {/* Cabeçalho do produto */}
-        <div className="flex items-start gap-3.5 p-4 sm:p-5 border-b border-border-subtle bg-surface-card">
+        <div className="flex items-start gap-3.5 p-5 border-b border-border-default bg-surface-card">
           {product.imageUrl ? (
             <Image
               src={product.imageUrl}
               alt={product.name}
               width={64}
               height={64}
-              className="w-16 h-16 rounded-xl object-cover border border-border-subtle shrink-0"
+              className="w-16 h-16 rounded-xl object-cover border border-border-default shrink-0"
             />
           ) : (
             <ProductPlaceholder categorySlug={product.categorySlug} compact />
@@ -166,16 +166,16 @@ export function ProductModal({
           <div className="flex-1 min-w-0">
             <h2
               id="product-modal-title"
-              className="text-lg font-bold text-ink-primary leading-tight"
+              className="font-display text-xl font-bold tracking-[-0.015em] text-ink-primary leading-tight"
             >
               {product.name}
             </h2>
             {product.description && (
-              <p className="mt-1 text-xs sm:text-sm text-ink-secondary leading-relaxed">
+              <p className="mt-1.5 text-sm text-ink-secondary leading-relaxed">
                 {product.description}
               </p>
             )}
-            <p className="mt-1.5 text-base font-bold text-brand-crimson tabular-nums">
+            <p className="mt-2 text-base font-bold text-brand-crimson tabular-nums">
               {formatBRL(product.priceCents)}
             </p>
           </div>
@@ -184,15 +184,15 @@ export function ProductModal({
             type="button"
             onClick={onClose}
             aria-label="Fechar detalhes do produto"
-            className="p-2 rounded-full text-ink-secondary hover:text-ink-primary hover:bg-surface-muted transition-colors cursor-pointer"
+            className="w-10 h-10 rounded-full flex items-center justify-center text-ink-secondary hover:text-ink-primary hover:bg-surface-subtle transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Lista condicional de grupos de complementos / acompanhamentos */}
+        {/* Lista achatada de grupos de complementos (zero cartões aninhados) */}
         {product.optionGroups.length > 0 && (
-          <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
+          <div className="flex-1 overflow-y-auto divide-y divide-border-default">
             {product.optionGroups.map((group) => {
               const picked = selections[group.id] ?? [];
               const isRequired = group.minSelections > 0;
@@ -204,31 +204,31 @@ export function ProductModal({
                 <section
                   key={group.id}
                   data-testid={`option-group-${group.slug}`}
-                  className="border border-border-subtle rounded-2xl overflow-hidden bg-surface-card"
+                  className="bg-surface-card"
                 >
-                  <div className="px-3.5 py-3 bg-surface-muted/80 border-b border-border-subtle flex items-center justify-between gap-2">
+                  <div className="px-5 py-3.5 bg-surface-subtle border-b border-border-subtle flex items-center justify-between gap-3">
                     <div>
                       <h3 className="text-sm font-bold text-ink-primary">
                         {group.name}
                       </h3>
                       {group.description && (
-                        <p className="text-xs text-ink-secondary mt-0.5">
+                        <p className="text-xs text-ink-secondary mt-0.5 leading-relaxed">
                           {group.description}
                         </p>
                       )}
                     </div>
 
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <span className="text-[11px] font-semibold text-ink-secondary tabular-nums">
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span className="text-xs font-semibold text-ink-secondary tabular-nums">
                         {picked.length}/{group.maxSelections}
                       </span>
                       <span
-                        className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
+                        className={`text-xs font-bold px-2.5 py-1 rounded-full leading-none ${
                           isRequired
                             ? isSatisfied
-                              ? "bg-emerald-100 text-emerald-800"
+                              ? "bg-emerald-100 text-emerald-900"
                               : "bg-brand-crimson text-white"
-                            : "bg-white text-ink-secondary border border-border-subtle"
+                            : "bg-surface-card text-ink-secondary border border-border-default"
                         }`}
                       >
                         {isRequired
@@ -240,7 +240,7 @@ export function ProductModal({
                     </div>
                   </div>
 
-                  <div className="divide-y divide-border-subtle/70">
+                  <div className="divide-y divide-border-subtle">
                     {group.items.map((opt) => {
                       const isSelected = picked.includes(opt.id);
                       const isDisabled = !isSelected && limitReached;
@@ -254,12 +254,12 @@ export function ProductModal({
                           role={group.maxSelections === 1 ? "radio" : "checkbox"}
                           aria-checked={isSelected}
                           data-testid={`option-item-${opt.slug}`}
-                          className={`w-full px-3.5 py-3 flex items-center justify-between gap-3 text-left transition-colors ${
+                          className={`w-full min-h-[48px] px-5 py-3 flex items-center justify-between gap-3 text-left transition-colors ${
                             isSelected
-                              ? "bg-brand-crimson-soft/70"
+                              ? "bg-brand-crimson-soft"
                               : isDisabled
                                 ? "opacity-45 cursor-not-allowed"
-                                : "hover:bg-surface-muted/50 cursor-pointer"
+                                : "hover:bg-surface-subtle cursor-pointer"
                           }`}
                         >
                           <div className="flex items-center gap-3 min-w-0">
@@ -271,14 +271,14 @@ export function ProductModal({
                               } ${
                                 isSelected
                                   ? "bg-brand-crimson border-brand-crimson text-white"
-                                  : "border-ink-muted/50 bg-white"
+                                  : "border-border-strong bg-surface-card"
                               }`}
                             >
                               {isSelected && (
                                 <Check className="w-3.5 h-3.5 stroke-[3]" />
                               )}
                             </span>
-                            <span className="text-sm font-medium text-ink-primary">
+                            <span className="text-sm sm:text-[15px] font-medium text-ink-primary">
                               {opt.name}
                             </span>
                           </div>
@@ -299,21 +299,21 @@ export function ProductModal({
         )}
 
         {/* Rodapé com quantidade e confirmação */}
-        <div className="p-4 sm:p-5 border-t border-border-subtle bg-surface-card space-y-2.5">
+        <div className="p-4 sm:p-5 border-t border-border-default bg-surface-card space-y-2.5">
           {!validation.isValid && (
-            <p className="text-xs font-medium text-brand-crimson text-center">
-              Complete os campos obrigatórios: {validation.missingGroups.join(", ")}
+            <p className="text-xs font-semibold text-brand-crimson text-center">
+              Complete as escolhas obrigatórias: {validation.missingGroups.join(", ")}
             </p>
           )}
 
           <div className="flex items-center gap-3">
-            <div className="inline-flex items-center border border-border-subtle rounded-xl bg-surface-muted/60">
+            <div className="inline-flex items-center border border-border-default rounded-xl bg-surface-subtle h-12">
               <button
                 type="button"
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                 disabled={quantity <= 1}
                 aria-label="Diminuir quantidade"
-                className="p-3 text-ink-primary disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                className="w-11 h-full flex items-center justify-center text-ink-primary disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
               >
                 <Minus className="w-4 h-4" />
               </button>
@@ -328,7 +328,7 @@ export function ProductModal({
                 onClick={() => setQuantity((q) => Math.min(50, q + 1))}
                 disabled={quantity >= 50}
                 aria-label="Aumentar quantidade"
-                className="p-3 text-ink-primary disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                className="w-11 h-full flex items-center justify-center text-ink-primary disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
               >
                 <Plus className="w-4 h-4" />
               </button>
@@ -339,7 +339,7 @@ export function ProductModal({
               disabled={!validation.isValid}
               onClick={handleConfirm}
               data-testid="modal-confirm-button"
-              className="flex-1 py-3.5 px-4 rounded-xl font-bold text-sm sm:text-base text-white bg-brand-crimson hover:bg-brand-crimson-dark disabled:bg-ink-muted/40 disabled:cursor-not-allowed transition-colors flex items-center justify-between gap-2 shadow-sm cursor-pointer"
+              className="flex-1 h-12 px-5 rounded-xl font-bold text-sm sm:text-base text-white bg-brand-crimson hover:bg-brand-crimson-dark disabled:bg-ink-muted/40 disabled:cursor-not-allowed transition-colors flex items-center justify-between gap-2 cursor-pointer"
             >
               <span>{editingLine ? "Salvar alterações" : "Adicionar"}</span>
               <span className="tabular-nums">{formatBRL(totalCents)}</span>

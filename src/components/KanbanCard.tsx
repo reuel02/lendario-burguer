@@ -48,13 +48,11 @@ export function KanbanCard({
       tabIndex={0}
       role="button"
       aria-label={`Abrir pedido ${formatOrderNumber(order.orderNumber)} de ${order.customerName}`}
-      className={`group rounded-2xl bg-surface-card border border-border-subtle border-l-4 p-3.5 shadow-[0_1px_3px_rgba(18,13,12,0.06)] hover:shadow-[0_6px_18px_rgba(18,13,12,0.1)] transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-crimson/50 ${
-        isDelivery ? "border-l-brand-crimson" : "border-l-brand-gold"
-      }`}
+      className="group rounded-xl bg-surface-card border border-border-default hover:border-border-strong p-4 transition-colors duration-150 cursor-pointer"
     >
       {/* Linha superior: Número do pedido + Horário */}
       <div className="flex items-center justify-between gap-2">
-        <span className="font-display text-lg font-bold tracking-wide text-ink-primary tabular-nums">
+        <span className="font-display text-xl font-bold tracking-[-0.02em] text-ink-primary tabular-nums leading-none">
           {formatOrderNumber(order.orderNumber)}
         </span>
 
@@ -69,28 +67,28 @@ export function KanbanCard({
         </span>
       </div>
 
-      {/* Badge diferenciando Delivery vs No local */}
-      <div className="mt-2 flex flex-wrap items-center gap-1.5">
+      {/* Distinção visual forte sem faixas laterais: pílulas sólidas de tipo + origem */}
+      <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
         {isDelivery ? (
-          <span className="inline-flex items-center gap-1 rounded-full bg-brand-crimson-soft text-brand-crimson border border-brand-crimson/25 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-crimson text-white px-2.5 py-1 text-xs font-bold leading-none">
             <Truck className="w-3.5 h-3.5" aria-hidden="true" />
             Delivery
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 text-brand-amber-text border border-brand-gold/50 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-obsidian text-brand-gold px-2.5 py-1 text-xs font-bold leading-none">
             <UtensilsCrossed className="w-3.5 h-3.5" aria-hidden="true" />
             No local • Mesa {order.tableNumber}
           </span>
         )}
 
-        <span className="rounded-full bg-surface-muted px-2 py-0.5 text-[10px] font-semibold text-ink-secondary">
+        <span className="rounded-full bg-surface-subtle border border-border-default px-2.5 py-1 text-xs font-medium text-ink-secondary leading-none">
           {order.source}
         </span>
       </div>
 
-      {/* Nome do cliente + resumo compacto */}
-      <div className="mt-2.5">
-        <p className="font-bold text-sm sm:text-[15px] text-ink-primary truncate">
+      {/* Nome do cliente + contagem e total */}
+      <div className="mt-3">
+        <p className="font-bold text-[15px] text-ink-primary truncate">
           {order.customerName}
         </p>
         <div className="mt-1 flex items-center justify-between text-xs text-ink-secondary">
@@ -103,8 +101,8 @@ export function KanbanCard({
         </div>
       </div>
 
-      {/* Prévia rápida dos primeiros itens */}
-      <ul className="mt-2 pt-2 border-t border-border-subtle/70 space-y-0.5 text-xs text-ink-secondary">
+      {/* Prévia compacta dos itens */}
+      <ul className="mt-3 pt-2.5 border-t border-border-subtle space-y-1 text-xs sm:text-[13px] text-ink-secondary">
         {order.items.slice(0, 2).map((item) => (
           <li key={item.id} className="truncate">
             <span className="font-semibold text-ink-primary">
@@ -114,15 +112,15 @@ export function KanbanCard({
           </li>
         ))}
         {order.items.length > 2 && (
-          <li className="text-[11px] font-medium text-brand-crimson">
-            + {order.items.length - 2} item(ns) — toque para ver completo
+          <li className="text-xs font-semibold text-brand-crimson">
+            + {order.items.length - 2} item(ns) • ver completo
           </li>
         )}
       </ul>
 
-      {/* Botões de avanço de etapa */}
-      <div className="mt-3 pt-2.5 border-t border-border-subtle/70 flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-ink-muted group-hover:text-ink-primary">
+      {/* Ações diretas */}
+      <div className="mt-3 pt-2.5 border-t border-border-subtle flex items-center justify-between gap-2">
+        <span className="inline-flex items-center gap-0.5 text-xs font-semibold text-ink-muted group-hover:text-ink-primary transition-colors">
           Ver detalhes
           <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
         </span>
@@ -136,7 +134,7 @@ export function KanbanCard({
               e.stopPropagation();
               onAdvanceStatus(order.id, "PREPARING");
             }}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-brand-crimson hover:bg-brand-crimson-dark disabled:opacity-50 text-white px-3 py-2 text-xs font-bold shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-brand-crimson hover:bg-brand-crimson-dark disabled:opacity-50 text-white min-h-[38px] px-3.5 text-xs font-bold transition-colors cursor-pointer"
           >
             {isPending ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
@@ -156,7 +154,7 @@ export function KanbanCard({
               e.stopPropagation();
               onAdvanceStatus(order.id, "FINISHED");
             }}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white px-3 py-2 text-xs font-bold shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 text-white min-h-[38px] px-3.5 text-xs font-bold transition-colors cursor-pointer"
           >
             {isPending ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
@@ -168,7 +166,7 @@ export function KanbanCard({
         )}
 
         {order.status === "FINISHED" && (
-          <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700">
+          <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-800">
             <Check className="w-3.5 h-3.5" aria-hidden="true" />
             Concluído
           </span>

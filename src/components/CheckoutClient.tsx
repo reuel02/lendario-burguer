@@ -203,39 +203,38 @@ export function CheckoutClient() {
       <main className="max-w-xl mx-auto px-4 py-8">
         <div
           data-testid="order-confirmation"
-          className="bg-surface-card border border-border-subtle rounded-3xl p-6 sm:p-8 shadow-sm text-center space-y-5"
+          className="bg-surface-card border border-border-default rounded-2xl overflow-hidden animate-sheet-in"
         >
-          <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
-            <CheckCircle2 className="w-9 h-9" aria-hidden="true" />
-          </div>
+          {/* Cabeçalho da confirmação (sem eyebrow acima do H1 e sem cartões aninhados) */}
+          <div className="p-6 sm:p-7 text-center border-b border-border-default">
+            <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center mx-auto">
+              <CheckCircle2 className="w-7 h-7" aria-hidden="true" />
+            </div>
 
-          <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">
-              Pedido enviado com sucesso
-            </p>
-            <h1 className="font-display text-3xl sm:text-4xl font-bold text-ink-primary mt-1 tabular-nums">
-              Pedido {formatOrderNumber(confirmedOrder.orderNumber)}
+            <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-ink-primary mt-3.5 tabular-nums">
+              Pedido {formatOrderNumber(confirmedOrder.orderNumber)} confirmado
             </h1>
-            <p className="text-sm text-ink-secondary mt-2">
+            <p className="text-sm text-ink-secondary mt-1.5 leading-relaxed">
               A equipe da cozinha já recebeu o seu pedido.
             </p>
           </div>
 
-          <div className="text-left bg-surface-canvas border border-border-subtle rounded-2xl p-4 space-y-2.5 text-sm">
-            <div className="flex justify-between gap-2">
+          {/* Dados do pedido divididos por linhas sutis */}
+          <div className="px-6 py-4 bg-surface-subtle border-b border-border-default space-y-2.5 text-sm">
+            <div className="flex justify-between gap-3">
               <span className="text-ink-secondary">Tipo</span>
               <span className="font-bold text-ink-primary">
                 {ORDER_TYPE_LABELS[confirmedOrder.orderType]}
               </span>
             </div>
-            <div className="flex justify-between gap-2">
+            <div className="flex justify-between gap-3">
               <span className="text-ink-secondary">Cliente</span>
               <span className="font-semibold text-ink-primary">
                 {confirmedOrder.customerName}
               </span>
             </div>
             {confirmedOrder.tableNumber && (
-              <div className="flex justify-between gap-2">
+              <div className="flex justify-between gap-3">
                 <span className="text-ink-secondary">Mesa</span>
                 <span className="font-bold text-ink-primary tabular-nums">
                   {confirmedOrder.tableNumber}
@@ -243,7 +242,7 @@ export function CheckoutClient() {
               </div>
             )}
             {confirmedOrder.paymentMethod && (
-              <div className="flex justify-between gap-2">
+              <div className="flex justify-between gap-3">
                 <span className="text-ink-secondary">Pagamento registrado</span>
                 <span className="font-semibold text-ink-primary text-right">
                   {PAYMENT_METHOD_LABELS[confirmedOrder.paymentMethod]}
@@ -252,45 +251,48 @@ export function CheckoutClient() {
             )}
           </div>
 
-          <div className="text-left border border-border-subtle rounded-2xl p-4 space-y-2.5">
+          {/* Itens do pedido */}
+          <div className="p-6 space-y-4">
             <h2 className="text-xs font-bold uppercase tracking-wider text-ink-secondary">
               Resumo dos itens
             </h2>
-            <ul className="divide-y divide-border-subtle/70 text-sm">
+
+            <ul className="divide-y divide-border-subtle text-sm">
               {confirmedOrder.items.map((item) => (
-                <li key={item.id} className="py-2 flex justify-between gap-3">
-                  <div>
+                <li key={item.id} className="py-2.5 flex justify-between gap-3">
+                  <div className="min-w-0">
                     <p className="font-semibold text-ink-primary">
                       {item.quantity}x {item.productNameSnapshot}
                     </p>
                     {item.options.length > 0 && (
-                      <p className="text-xs text-ink-secondary mt-0.5">
+                      <p className="text-xs text-ink-secondary mt-0.5 leading-relaxed">
                         {item.options
                           .map((o) => o.optionItemNameSnapshot)
                           .join(", ")}
                       </p>
                     )}
                   </div>
-                  <span className="font-bold tabular-nums shrink-0">
+                  <span className="font-bold tabular-nums shrink-0 text-ink-primary">
                     {formatBRL(item.lineTotalCents)}
                   </span>
                 </li>
               ))}
             </ul>
-            <div className="pt-2 border-t border-border-subtle flex items-center justify-between">
-              <span className="font-bold text-ink-primary">Total</span>
-              <span className="text-lg font-extrabold text-brand-crimson tabular-nums">
+
+            <div className="pt-3 border-t border-border-default flex items-center justify-between">
+              <span className="font-bold text-base text-ink-primary">Total</span>
+              <span className="font-display text-2xl font-bold text-brand-crimson tabular-nums">
                 {formatBRL(confirmedOrder.totalCents)}
               </span>
             </div>
-          </div>
 
-          <Link
-            href="/"
-            className="w-full py-3.5 px-5 rounded-xl bg-brand-crimson hover:bg-brand-crimson-dark text-white font-bold text-sm sm:text-base inline-flex items-center justify-center transition-colors"
-          >
-            Fazer novo pedido
-          </Link>
+            <Link
+              href="/"
+              className="mt-2 w-full h-12 px-5 rounded-xl bg-brand-crimson hover:bg-brand-crimson-dark text-white font-bold text-base inline-flex items-center justify-center transition-colors"
+            >
+              Fazer novo pedido
+            </Link>
+          </div>
         </div>
       </main>
     );
@@ -299,7 +301,7 @@ export function CheckoutClient() {
   if (!hydrated) {
     return (
       <main className="max-w-xl mx-auto px-4 py-10">
-        <div className="h-48 rounded-2xl bg-surface-card border border-border-subtle animate-pulse" />
+        <div className="h-48 rounded-2xl bg-surface-card border border-border-default animate-pulse" />
       </main>
     );
   }
@@ -307,20 +309,20 @@ export function CheckoutClient() {
   if (lines.length === 0) {
     return (
       <main className="max-w-xl mx-auto px-4 py-12">
-        <div className="bg-surface-card border border-border-subtle rounded-3xl p-8 text-center space-y-4">
+        <div className="bg-surface-card border border-border-default rounded-2xl p-8 text-center space-y-4">
           <ShoppingBag
             className="w-10 h-10 text-ink-muted mx-auto"
             aria-hidden="true"
           />
-          <h1 className="text-xl font-bold text-ink-primary">
+          <h1 className="font-display text-2xl font-bold text-ink-primary">
             Seu carrinho está vazio
           </h1>
-          <p className="text-sm text-ink-secondary">
+          <p className="text-sm text-ink-secondary max-w-sm mx-auto leading-relaxed">
             Volte ao cardápio para adicionar seus lanches antes de finalizar.
           </p>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand-crimson hover:bg-brand-crimson-dark text-white font-bold text-sm transition-colors"
+            className="inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-brand-crimson hover:bg-brand-crimson-dark text-white font-bold text-sm transition-colors"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             Voltar ao cardápio
@@ -331,8 +333,8 @@ export function CheckoutClient() {
   }
 
   return (
-    <main className="max-w-2xl mx-auto px-4 py-5 sm:py-8 space-y-6">
-      <div className="flex items-center justify-between gap-3">
+    <main className="max-w-xl mx-auto px-4 py-6 sm:py-8 space-y-6">
+      <div>
         <Link
           href="/"
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-secondary hover:text-brand-crimson transition-colors"
@@ -340,19 +342,19 @@ export function CheckoutClient() {
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           Voltar ao cardápio
         </Link>
-        <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider">
-          Finalização
-        </span>
+        <h1 className="font-display text-2xl sm:text-[28px] font-bold tracking-[-0.02em] text-ink-primary mt-3">
+          Finalizar pedido
+        </h1>
       </div>
 
-      {/* Passo 1: Seleção obrigatória do tipo de pedido */}
-      <section className="bg-surface-card border border-border-subtle rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-[0_1px_2px_rgba(18,13,12,0.03)]">
+      {/* Seleção obrigatória do tipo de pedido */}
+      <section className="bg-surface-card border border-border-default rounded-2xl p-5 space-y-4">
         <div>
-          <h1 className="text-lg font-bold text-ink-primary">
-            1. Como você quer receber seu pedido?
-          </h1>
-          <p className="text-xs sm:text-sm text-ink-secondary mt-0.5">
-            Selecione uma opção para exibir somente os campos necessários.
+          <h2 className="font-display text-lg font-bold text-ink-primary">
+            Como você quer receber seu pedido?
+          </h2>
+          <p className="text-sm text-ink-secondary mt-1">
+            Selecione uma opção para preencher somente os dados necessários.
           </p>
         </div>
 
@@ -361,27 +363,27 @@ export function CheckoutClient() {
             type="button"
             onClick={() => handleSelectOrderType("DINE_IN")}
             data-testid="select-order-type-dine-in"
-            className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer flex items-start gap-3 ${
+            className={`p-4 rounded-xl border text-left transition-colors cursor-pointer flex items-start gap-3 ${
               orderType === "DINE_IN"
-                ? "border-brand-crimson bg-brand-crimson-soft/60"
-                : "border-border-subtle bg-surface-card hover:border-brand-crimson/40"
+                ? "border-brand-crimson bg-brand-crimson-soft"
+                : "border-border-default bg-surface-card hover:border-border-strong"
             }`}
           >
             <div
-              className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+              className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${
                 orderType === "DINE_IN"
                   ? "bg-brand-crimson text-white"
-                  : "bg-surface-muted text-ink-secondary"
+                  : "bg-surface-subtle text-ink-secondary"
               }`}
             >
               <UtensilsCrossed className="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
-              <span className="font-bold text-sm sm:text-base text-ink-primary block">
+              <span className="font-bold text-sm sm:text-[15px] text-ink-primary block">
                 Pedido no local
               </span>
-              <span className="text-xs text-ink-secondary">
-                Consumo na mesa • Nome e número da mesa
+              <span className="text-xs text-ink-secondary mt-0.5 block">
+                Consumo na mesa
               </span>
             </div>
           </button>
@@ -390,48 +392,48 @@ export function CheckoutClient() {
             type="button"
             onClick={() => handleSelectOrderType("DELIVERY")}
             data-testid="select-order-type-delivery"
-            className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer flex items-start gap-3 ${
+            className={`p-4 rounded-xl border text-left transition-colors cursor-pointer flex items-start gap-3 ${
               orderType === "DELIVERY"
-                ? "border-brand-crimson bg-brand-crimson-soft/60"
-                : "border-border-subtle bg-surface-card hover:border-brand-crimson/40"
+                ? "border-brand-crimson bg-brand-crimson-soft"
+                : "border-border-default bg-surface-card hover:border-border-strong"
             }`}
           >
             <div
-              className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+              className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${
                 orderType === "DELIVERY"
                   ? "bg-brand-crimson text-white"
-                  : "bg-surface-muted text-ink-secondary"
+                  : "bg-surface-subtle text-ink-secondary"
               }`}
             >
               <Truck className="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
-              <span className="font-bold text-sm sm:text-base text-ink-primary block">
+              <span className="font-bold text-sm sm:text-[15px] text-ink-primary block">
                 Pedido delivery
               </span>
-              <span className="text-xs text-ink-secondary">
-                Entrega no endereço • Telefone e pagamento
+              <span className="text-xs text-ink-secondary mt-0.5 block">
+                Entrega no endereço
               </span>
             </div>
           </button>
         </div>
       </section>
 
-      {/* Passo 2: Campos exclusivos do tipo escolhido */}
+      {/* Campos exclusivos do tipo escolhido */}
       {orderType === "DINE_IN" && (
         <section
           data-testid="dine-in-fields"
-          className="bg-surface-card border border-border-subtle rounded-2xl p-4 sm:p-5 space-y-4 shadow-[0_1px_2px_rgba(18,13,12,0.03)]"
+          className="bg-surface-card border border-border-default rounded-2xl p-5 space-y-4"
         >
-          <h2 className="text-base font-bold text-ink-primary">
-            2. Dados para pedido no local
+          <h2 className="font-display text-lg font-bold text-ink-primary">
+            Dados para pedido no local
           </h2>
 
-          <div className="space-y-3.5">
+          <div className="space-y-4">
             <div>
               <label
                 htmlFor="customer-name"
-                className="block text-sm font-semibold text-ink-primary mb-1"
+                className="block text-sm font-semibold text-ink-primary mb-1.5"
               >
                 Nome *
               </label>
@@ -443,14 +445,14 @@ export function CheckoutClient() {
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
                 placeholder="Seu nome"
-                className="w-full rounded-xl border border-border-subtle bg-surface-canvas px-3.5 py-3 text-sm text-ink-primary focus:outline-none focus:border-brand-crimson"
+                className="w-full h-12 rounded-xl border border-border-default bg-surface-subtle px-3.5 text-base text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-brand-crimson focus:bg-surface-card transition-colors"
               />
             </div>
 
             <div>
               <label
                 htmlFor="table-number"
-                className="block text-sm font-semibold text-ink-primary mb-1"
+                className="block text-sm font-semibold text-ink-primary mb-1.5"
               >
                 Número da mesa *
               </label>
@@ -462,7 +464,7 @@ export function CheckoutClient() {
                 value={tableNumber}
                 onChange={(e) => setTableNumber(e.target.value)}
                 placeholder="Ex.: 04"
-                className="w-full rounded-xl border border-border-subtle bg-surface-canvas px-3.5 py-3 text-sm text-ink-primary focus:outline-none focus:border-brand-crimson"
+                className="w-full h-12 rounded-xl border border-border-default bg-surface-subtle px-3.5 text-base text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-brand-crimson focus:bg-surface-card transition-colors"
               />
             </div>
           </div>
@@ -472,17 +474,17 @@ export function CheckoutClient() {
       {orderType === "DELIVERY" && (
         <section
           data-testid="delivery-fields"
-          className="bg-surface-card border border-border-subtle rounded-2xl p-4 sm:p-5 space-y-4 shadow-[0_1px_2px_rgba(18,13,12,0.03)]"
+          className="bg-surface-card border border-border-default rounded-2xl p-5 space-y-4"
         >
-          <h2 className="text-base font-bold text-ink-primary">
-            2. Dados para entrega (Delivery)
+          <h2 className="font-display text-lg font-bold text-ink-primary">
+            Dados para entrega
           </h2>
 
-          <div className="space-y-3.5">
+          <div className="space-y-4">
             <div>
               <label
                 htmlFor="customer-name"
-                className="block text-sm font-semibold text-ink-primary mb-1"
+                className="block text-sm font-semibold text-ink-primary mb-1.5"
               >
                 Nome *
               </label>
@@ -494,14 +496,14 @@ export function CheckoutClient() {
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
                 placeholder="Seu nome"
-                className="w-full rounded-xl border border-border-subtle bg-surface-canvas px-3.5 py-3 text-sm text-ink-primary focus:outline-none focus:border-brand-crimson"
+                className="w-full h-12 rounded-xl border border-border-default bg-surface-subtle px-3.5 text-base text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-brand-crimson focus:bg-surface-card transition-colors"
               />
             </div>
 
             <div>
               <label
                 htmlFor="customer-phone"
-                className="block text-sm font-semibold text-ink-primary mb-1"
+                className="block text-sm font-semibold text-ink-primary mb-1.5"
               >
                 Número de telefone (com DDD) *
               </label>
@@ -516,20 +518,20 @@ export function CheckoutClient() {
                   setCustomerPhone(formatPhoneMask(e.target.value))
                 }
                 placeholder="(13) 99999-9999"
-                className="w-full rounded-xl border border-border-subtle bg-surface-canvas px-3.5 py-3 text-sm text-ink-primary focus:outline-none focus:border-brand-crimson"
+                className="w-full h-12 rounded-xl border border-border-default bg-surface-subtle px-3.5 text-base text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-brand-crimson focus:bg-surface-card transition-colors"
               />
             </div>
 
             <div>
               <label
                 htmlFor="delivery-address"
-                className="block text-sm font-semibold text-ink-primary mb-1"
+                className="block text-sm font-semibold text-ink-primary mb-1.5"
               >
                 Endereço de entrega *
               </label>
               <div className="relative">
                 <MapPin
-                  className="w-4 h-4 text-ink-muted absolute left-3.5 top-3.5 pointer-events-none"
+                  className="w-4 h-4 text-ink-muted absolute left-3.5 top-4 pointer-events-none"
                   aria-hidden="true"
                 />
                 <textarea
@@ -540,7 +542,7 @@ export function CheckoutClient() {
                   value={deliveryAddress}
                   onChange={(e) => setDeliveryAddress(e.target.value)}
                   placeholder="Rua, número, bairro e ponto de referência"
-                  className="w-full rounded-xl border border-border-subtle bg-surface-canvas pl-10 pr-3.5 py-2.5 text-sm text-ink-primary focus:outline-none focus:border-brand-crimson"
+                  className="w-full rounded-xl border border-border-default bg-surface-subtle pl-10 pr-3.5 py-3 text-base text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-brand-crimson focus:bg-surface-card transition-colors"
                 />
               </div>
             </div>
@@ -549,7 +551,11 @@ export function CheckoutClient() {
               <span className="block text-sm font-semibold text-ink-primary">
                 Forma de pagamento *
               </span>
-              <div className="space-y-2" role="radiogroup" aria-label="Forma de pagamento">
+              <div
+                className="rounded-xl border border-border-default overflow-hidden divide-y divide-border-subtle"
+                role="radiogroup"
+                aria-label="Forma de pagamento"
+              >
                 {(
                   [
                     {
@@ -579,10 +585,10 @@ export function CheckoutClient() {
                       aria-checked={active}
                       onClick={() => setPaymentMethod(opt.value)}
                       data-testid={`payment-option-${opt.value}`}
-                      className={`w-full px-3.5 py-3 rounded-xl border flex items-center gap-3 text-left transition-colors cursor-pointer ${
+                      className={`w-full min-h-[50px] px-4 py-3 flex items-center gap-3 text-left transition-colors cursor-pointer ${
                         active
-                          ? "border-brand-crimson bg-brand-crimson-soft/70 text-ink-primary"
-                          : "border-border-subtle bg-surface-canvas hover:border-brand-crimson/40 text-ink-primary"
+                          ? "bg-brand-crimson-soft text-ink-primary"
+                          : "bg-surface-card hover:bg-surface-subtle text-ink-primary"
                       }`}
                     >
                       <Icon
@@ -591,21 +597,21 @@ export function CheckoutClient() {
                         }`}
                         aria-hidden="true"
                       />
-                      <span className="text-sm font-medium flex-1">
+                      <span className="text-sm sm:text-[15px] font-medium flex-1">
                         {opt.label}
                       </span>
                       <span
                         className={`w-4 h-4 rounded-full border-2 shrink-0 ${
                           active
                             ? "border-brand-crimson bg-brand-crimson"
-                            : "border-ink-muted/50 bg-white"
+                            : "border-border-strong bg-surface-card"
                         }`}
                       />
                     </button>
                   );
                 })}
               </div>
-              <p className="text-xs text-ink-muted pt-1">
+              <p className="text-xs text-ink-muted pt-1 leading-relaxed">
                 Apenas registramos a forma de pagamento para a equipe. Não há
                 cobrança online nem taxa de entrega calculada nesta etapa.
               </p>
@@ -614,10 +620,10 @@ export function CheckoutClient() {
         </section>
       )}
 
-      {/* Passo 3: Resumo completo do pedido */}
-      <section className="bg-surface-card border border-border-subtle rounded-2xl p-4 sm:p-5 space-y-3 shadow-[0_1px_2px_rgba(18,13,12,0.03)]">
-        <div className="flex items-center justify-between">
-          <h2 className="text-base font-bold text-ink-primary">
+      {/* Resumo completo do pedido */}
+      <section className="bg-surface-card border border-border-default rounded-2xl p-5 space-y-3.5">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="font-display text-lg font-bold text-ink-primary">
             Resumo do pedido
           </h2>
           <Link
@@ -628,32 +634,32 @@ export function CheckoutClient() {
           </Link>
         </div>
 
-        <ul className="divide-y divide-border-subtle/70 text-sm">
+        <ul className="divide-y divide-border-subtle text-sm">
           {lines.map((line) => (
-            <li key={line.lineId} className="py-2.5 flex justify-between gap-3">
+            <li key={line.lineId} className="py-3 flex justify-between gap-3">
               <div className="min-w-0">
                 <p className="font-semibold text-ink-primary">
                   {line.quantity}x {line.productName}
                 </p>
                 {line.options.length > 0 && (
-                  <p className="text-xs text-ink-secondary mt-0.5">
+                  <p className="text-xs text-ink-secondary mt-0.5 leading-relaxed">
                     {line.options
                       .map((o) => `${o.groupName}: ${o.itemName}`)
                       .join(" • ")}
                   </p>
                 )}
               </div>
-              <span className="font-bold tabular-nums shrink-0">
+              <span className="font-bold tabular-nums shrink-0 text-ink-primary">
                 {formatBRL(getLineTotalCents(line))}
               </span>
             </li>
           ))}
         </ul>
 
-        <div className="pt-3 border-t border-border-subtle flex items-center justify-between">
-          <span className="font-bold text-ink-primary">Total</span>
+        <div className="pt-3 border-t border-border-default flex items-center justify-between">
+          <span className="font-bold text-base text-ink-primary">Total</span>
           <span
-            className="text-xl font-extrabold text-ink-primary tabular-nums"
+            className="font-display text-2xl font-bold text-ink-primary tabular-nums"
             data-testid="checkout-total"
           >
             {formatBRL(totalCents)}
@@ -664,7 +670,7 @@ export function CheckoutClient() {
       {fieldError && (
         <div
           role="alert"
-          className="rounded-2xl bg-brand-crimson-soft border border-brand-crimson/40 px-4 py-3 text-sm font-medium text-brand-crimson flex items-start gap-2.5"
+          className="rounded-xl bg-brand-crimson-soft border border-brand-crimson/40 px-4 py-3 text-sm font-medium text-brand-crimson flex items-start gap-2.5"
         >
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
           <span>{fieldError}</span>
@@ -674,7 +680,7 @@ export function CheckoutClient() {
       {submitError && (
         <div
           role="alert"
-          className="rounded-2xl bg-brand-crimson-soft border border-brand-crimson/40 p-4 text-sm text-brand-crimson space-y-2.5"
+          className="rounded-xl bg-brand-crimson-soft border border-brand-crimson/40 p-4 text-sm text-brand-crimson space-y-2.5"
         >
           <div className="flex items-start gap-2.5 font-medium">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
@@ -684,7 +690,7 @@ export function CheckoutClient() {
             type="button"
             onClick={submitOrder}
             disabled={isSubmitting}
-            className="px-4 py-2 rounded-xl bg-brand-crimson text-white font-bold text-xs cursor-pointer"
+            className="h-9 px-4 rounded-lg bg-brand-crimson text-white font-bold text-xs cursor-pointer"
           >
             Tentar novamente
           </button>
@@ -696,7 +702,7 @@ export function CheckoutClient() {
         disabled={!orderType || isSubmitting}
         onClick={submitOrder}
         data-testid="submit-order-button"
-        className="w-full py-4 px-5 rounded-2xl bg-brand-crimson hover:bg-brand-crimson-dark disabled:bg-ink-muted/40 disabled:cursor-not-allowed text-white font-bold text-base shadow-md transition-colors flex items-center justify-center gap-2 cursor-pointer"
+        className="w-full h-13 px-5 rounded-xl bg-brand-crimson hover:bg-brand-crimson-dark disabled:bg-ink-muted/40 disabled:cursor-not-allowed text-white font-bold text-base transition-colors flex items-center justify-center gap-2 cursor-pointer"
       >
         {isSubmitting ? (
           <>

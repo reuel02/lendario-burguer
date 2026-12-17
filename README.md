@@ -10,7 +10,7 @@ Aplicação web full-stack para **Lendário Burger** com cardápio digital mobil
 ## Arquitetura e Justificativa Técnica
 
 - **Next.js (App Router) + React + TypeScript:** Permite entregar o cardápio público com renderização rápida no servidor, Route Handlers seguros no backend para validação de preços/regras de complementos e proteção das rotas da equipe sem expor chaves sensíveis ao navegador.
-- **Tailwind CSS v4:** Tokens semânticos no `src/app/globals.css` extraídos diretamente da paleta oficial do logo (`#120D0C` carvão escuro, `#D10E0A` vermelho principal, `#F5B811` dourado artesanal, `#FAF8F5` fundo claro legível).
+- **Tailwind CSS v4 + `DESIGN.md`:** Tipografia (`Bricolage Grotesque` + `DM Sans`) e tokens semânticos em `src/app/globals.css` extraídos da paleta oficial do logo (`#0D0C0C` carvão escuro, `#D10E0A` vermelho principal, `#F5B811` dourado brasa, `#F6F6F7` fundo arquitetônico claro).
 - **Supabase (PostgreSQL + Auth + Realtime) com camada de repositório limpa (`src/lib/repositories/`):**
   - Em **produção**, quando `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` e `SUPABASE_SERVICE_ROLE_KEY` estão configurados, a aplicação usa PostgreSQL com `create_order_atomic` (idempotência transacional), Row Level Security (RLS), Supabase Auth (`staff_profiles`) e Supabase Realtime (`postgres_changes` em `public.orders`).
   - Para **desenvolvimento local imediato e testes ponta a ponta** sem depender de instância externa ativa, o mesmo contrato `DataRepository` aciona automaticamente o driver persistente em **SQLite (`node:sqlite` em `data/lendario-burger.sqlite`) + Server-Sent Events (SSE)** autenticado.

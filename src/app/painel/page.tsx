@@ -31,13 +31,13 @@ async function StaffKanbanContent() {
 
 function KanbanSkeleton() {
   return (
-    <div className="min-h-screen bg-surface-canvas">
-      <div className="h-[68px] bg-brand-obsidian border-b-2 border-brand-crimson" />
+    <div className="min-h-screen bg-surface-ground">
+      <div className="h-[68px] bg-brand-obsidian border-b border-brand-crimson" />
       <div className="max-w-7xl mx-auto px-4 py-5 grid grid-cols-1 md:grid-cols-3 gap-4">
         {[1, 2, 3].map((col) => (
           <div
             key={col}
-            className="h-96 rounded-2xl bg-surface-muted border border-border-subtle animate-pulse"
+            className="h-96 rounded-2xl bg-surface-lane border border-border-default animate-pulse"
           />
         ))}
       </div>

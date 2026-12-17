@@ -12,15 +12,15 @@ async function CatalogContent() {
 
 function MenuSkeleton() {
   return (
-    <div className="min-h-screen bg-surface-canvas">
-      <div className="h-[78px] bg-brand-obsidian border-b-2 border-brand-crimson" />
-      <div className="max-w-5xl mx-auto px-4 py-6 space-y-4">
-        <div className="h-10 rounded-xl bg-surface-muted animate-pulse" />
+    <div className="min-h-screen bg-surface-ground">
+      <div className="h-[88px] bg-brand-obsidian border-b border-brand-crimson" />
+      <div className="max-w-5xl mx-auto px-4 py-6 space-y-6">
+        <div className="h-11 rounded-xl bg-surface-lane animate-pulse" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           {[1, 2, 3, 4].map((idx) => (
             <div
               key={idx}
-              className="h-28 rounded-2xl bg-surface-card border border-border-subtle animate-pulse"
+              className="h-28 rounded-xl bg-surface-card border border-border-default animate-pulse"
             />
           ))}
         </div>

@@ -20,8 +20,8 @@ export default function StaffLoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-brand-obsidian flex items-center justify-center">
-          <div className="w-full max-w-md h-96 rounded-3xl bg-brand-charcoal animate-pulse" />
+        <div className="min-h-screen bg-brand-obsidian flex items-center justify-center p-4">
+          <div className="w-full max-w-md h-96 rounded-2xl bg-brand-charcoal animate-pulse" />
         </div>
       }
     >

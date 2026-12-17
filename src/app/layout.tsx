@@ -1,18 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Oswald, Plus_Jakarta_Sans } from "next/font/google";
+import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import { CartProvider } from "@/components/CartContext";
 import "./globals.css";
 
-const oswald = Oswald({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-oswald",
+  weight: ["600", "700", "800"],
+  display: "swap",
+  variable: "--font-bricolage",
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-jakarta",
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-dm-sans",
 });
 
 export const metadata: Metadata = {
@@ -24,7 +26,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#120d0c",
+  themeColor: "#0d0c0c",
 };
 
 export default function RootLayout({
@@ -35,9 +37,9 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${oswald.variable} ${jakarta.variable} h-full`}
+      className={`${bricolage.variable} ${dmSans.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col bg-surface-canvas text-ink-primary">
+      <body className="min-h-full flex flex-col bg-surface-ground text-ink-primary">
         <CartProvider>{children}</CartProvider>
       </body>
     </html>
