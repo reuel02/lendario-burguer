@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand-obsidian: #120d0c;
+  --color-brand-charcoal: #1e1614;
+  --color-brand-crimson: #d10e0a;
+  --color-brand-crimson-dark: #a30f0e;
+  --color-brand-crimson-soft: #fef2f2;
+  --color-brand-gold: #f5b811;
+  --color-brand-gold-bright: #fac914;
+  --color-brand-amber-text: #8c5a00;
+
+  --color-surface-canvas: #faf8f5;
+  --color-surface-card: #ffffff;
+  --color-surface-muted: #f3efea;
+  --color-border-subtle: #e8e1d9;
+
+  --color-ink-primary: #181210;
+  --color-ink-secondary: #5e524b;
+  --color-ink-muted: #8a7c73;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-oswald), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-surface-canvas);
+  color: var(--color-ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Esconde barras de rolagem mantendo o scroll tátil horizontal em categorias */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
